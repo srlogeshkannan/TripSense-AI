@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TripSense AI - Automotive Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- TOP NAV -->
+        <div class="top-bar">
+            <div class="logo">🚗 TripSense AI</div>
+            <div class="trip-status" id="tripStatus">Trip Status: Idle</div>
+            <div class="time-display" id="liveTime">--:--:--</div>
+        </div>
+
+        <!-- CONTROL PANEL -->
+        <div class="control-panel">
+            <button class="control-btn start-btn" onclick="startTrip()">START ENGINE</button>
+            <button class="control-btn stop-btn" onclick="stopTrip()">STOP ENGINE</button>
+        </div>
+
+        <!-- MAIN DASHBOARD GRID -->
+        <div class="main-grid">
+
+            <!-- SPEEDOMETER -->
+            <div class="panel speed-panel">
+                <h2>SPEED</h2>
+                <div class="meter">
+                    <div class="meter-value" id="speed">0</div>
+                    <div class="meter-unit">km/h</div>
+                </div>
+            </div>
+
+            <!-- RPM -->
+            <div class="panel rpm-panel">
+                <h2>RPM</h2>
+                <div class="meter">
+                    <div class="meter-value" id="rpm">0</div>
+                </div>
+            </div>
+
+            <!-- ENGINE TEMP -->
+            <div class="panel temp-panel">
+                <h2>ENGINE TEMP</h2>
+                <div class="meter">
+                    <div class="meter-value" id="temp">0</div>
+                    <div class="meter-unit">°C</div>
+                </div>
+            </div>
+
+            <!-- FUEL LEVEL -->
+            <div class="panel fuel-panel">
+                <h2>FUEL LEVEL</h2>
+                <div class="fuel-bar">
+                    <div class="fuel-fill" id="fuelBar"></div>
+                </div>
+                <div class="fuel-text" id="fuelText">0%</div>
+            </div>
+
+            <!-- DRIVER SCORE -->
+            <div class="panel score-panel">
+                <h2>DRIVER SCORE</h2>
+                <div class="circular-score">
+                    <svg width="180" height="180">
+                        <circle cx="90" cy="90" r="80" class="score-bg"></circle>
+                        <circle cx="90" cy="90" r="80" class="score-progress" id="scoreCircle"></circle>
+                    </svg>
+                    <div class="score-number" id="score">100</div>
+                </div>
+                <div class="driver-status" id="driverStatus">SAFE</div>
+            </div>
+
+            <!-- MAINTENANCE RISK -->
+            <div class="panel risk-panel">
+                <h2>MAINTENANCE RISK</h2>
+                <div class="risk-bar">
+                    <div class="risk-fill" id="riskBar"></div>
+                </div>
+                <div class="risk-text" id="riskText">0%</div>
+                <div class="ai-label">AI Prediction Confidence: 92%</div>
+            </div>
+
+        </div>
+
+        <!-- ALERT SECTION -->
+        <div class="alert-section">
+            <h2>LIVE ALERTS</h2>
+            <div id="alertsContainer" class="alerts-container">
+                <div class="alert-item safe-alert">
+                    System Ready...
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE SPEED GRAPH -->
+        <div class="panel graph-panel">
+            <h2>DRIVER SCORE TREND</h2>
+            <canvas id="scoreChart"></canvas>
+        </div>
+
+        <!-- ANALYTICS STRIP -->
+        <div class="analytics-strip">
+            <div class="analytics-box">
+                <h3>Harsh Brakes</h3>
+                <div id="harshCount">0</div>
+            </div>
+            <div class="analytics-box">
+                <h3>Overspeed Events</h3>
+                <div id="overspeedCount">0</div>
+            </div>
+            <div class="analytics-box">
+                <h3>Rapid Acceleration</h3>
+                <div id="accelCount">0</div>
+            </div>
+            <div class="analytics-box">
+                <h3>Total Trip Duration</h3>
+                <div id="tripDuration">0 sec</div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>TripSense AI | TetherX Hackathon | Automotive Intelligence System</p>
+        </div>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+    <!-- TRIP SUMMARY MODAL -->
+    <div id="tripModal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🚗 Trip Summary</h2>
+
+            <div class="modal-content">
+                <p><strong>Final Driver Score:</strong> <span id="finalScore">0</span></p>
+                <p><strong>Harsh Brakes:</strong> <span id="finalHarsh">0</span></p>
+                <p><strong>Overspeed Events:</strong> <span id="finalOverspeed">0</span></p>
+                <p><strong>Rapid Accelerations:</strong> <span id="finalAccel">0</span></p>
+                <p><strong>Total Data Points:</strong> <span id="finalDataPoints">0</span></p>
+            </div>
+            <hr style="margin:20px 0; border-color:rgba(0,255,255,0.2);">
+
+            <h3 style="color:#00f5ff;">🔮 Predicted Mechanical Risks</h3>
+            <div id="predictedIssues"></div>
+            
+            <button class="close-modal-btn" onclick="closeModal()">CLOSE</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
